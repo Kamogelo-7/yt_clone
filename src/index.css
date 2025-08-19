@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-default: hsl(0, 3%, 88%);
+  --color-hover: hsl(0, 0%, 81%);
+  --color-border: hsl(0, 0%, 63%);
+  --text-font-color: hsl(0, 0%, 38%);
+  --color-dark: hsl(0, 0%, 25%);
+  --color-dark-hover: hsl(0, 0%, 13%);
+}
+
+html,
+body {
+  @apply bg-white;
+}
+
+/* For fireFox and other browser */
+* {
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  @apply bg-transparent w-2;
+}
+
+*::-webkit-scrollbar-thumb {
+  @apply bg-dark rounded-full;
+}
+
+@layer components {
+  .navbar {
+    @apply flex flex-row  max-lg:flex-col justify-evenly items-center bg-amber-900 border-black border-b-4 w-full h-6 py-6;
+  }
+  .primary-btn {
+    @apply bg-amber-50 rounded-2xl p-1.5 w-20 text-center outline-1 outline-black;
+  }
+  .link {
+    @apply flex flex-row justify-center items-center bg-gray-100 shadow-md shadow-black/30 h-2.5 p-4.5 rounded-sm outline-1 outline-gray-300 font-medium;
+  }
+  .scrollbar-hidden::-webkit-scrollbar-thumb {
+    @apply bg-transparent;
+  }
+  .scrollbar-hidden:hover::-webkit-scrollbar-thumb {
+    @apply bg-dark;
+  }
+}
